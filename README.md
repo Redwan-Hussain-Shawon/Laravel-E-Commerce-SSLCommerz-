@@ -25,8 +25,8 @@ Schema::create('orders', function (Blueprint $table) {
     $table->decimal('subtotal', 12, 2);
     $table->decimal('shipping_cost', 12, 2);
     $table->decimal('total', 12, 2); // এই amount টাই SSLCommerz এ যাবে
-    $table->string('status')->default('pending'); // processing, completed, failed
-    $table->string('payment_method')->nullable();
+    $table->enum('status', ['pending','confirmed','processing','shipped','delivered','cancelled','returned'])->default('pending');
+    $table->enum('payment_method', ['cod','bkash','nagad','rocket','sslcommerz','card','bank'])->default('cod');
     
     // Customer Info (SSLCommerz এর জন্য বাধ্যতামূলক)
     $table->string('customer_name');
